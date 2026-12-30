@@ -243,9 +243,46 @@
       line-height:1.6;
     }
 
+    /* Author */
+    .author-section{
+      width:100%;
+      background:rgba(255,255,255,.03);
+      border-radius:16px;
+      padding:40px 30px;
+      display:flex;
+      align-items:center;
+      gap:36px;
+      max-width:800px;
+      margin:10px auto 30px;
+    }
+    .author-photo{
+      flex-shrink:0;
+      width:180px;height:180px;
+      border-radius:50%;
+      border:3px solid rgba(255,255,255,.15);
+      box-shadow:0 0 30px rgba(0,0,0,.4);
+      object-fit:cover;
+    }
+    .author-info h2{
+      font-family:'Montserrat',sans-serif;
+      font-weight:800;
+      font-size:1.6rem;
+      color:#fff;
+      text-transform:uppercase;
+      margin-bottom:16px;
+    }
+    .author-info p{
+      font-size:.95rem;
+      color:rgba(255,255,255,.7);
+      line-height:1.7;
+      margin-bottom:12px;
+    }
+
     @media(max-width:600px){
       .guarantee{flex-direction:column;text-align:center;gap:10px}
       .cta-btn{padding:18px 24px}
+      .author-section{flex-direction:column;text-align:center;padding:30px 20px;gap:20px}
+      .author-photo{width:140px;height:140px}
     }
   </style>
 </head>
@@ -279,6 +316,16 @@
       <div class="guarantee-text">
         <h3>Garantia incondicional de 7 dias</h3>
         <p>Se dentro de 7 dias você sentir que o curso não é para você, basta solicitar o reembolso. Sem burocracia, sem perguntas. O risco é todo nosso.</p>
+      </div>
+    </div>
+
+    <!-- Author -->
+    <div class="author-section">
+      <img src="assets/images/andre-santos.jpg" alt="André Santos" class="author-photo">
+      <div class="author-info">
+        <h2>André Santos</h2>
+        <p>Landing Pages que Convertem com IA é um programa de treinamento interativo de 10 módulos, em vídeo, que ensina passo a passo, com riqueza de detalhes, como criar landing pages profissionais com IA, que convertem, sem travar na parte técnica.</p>
+        <p>Todo o curso é baseado na geração de resultados através da tomada de ação usando a IA como copiloto autônomo guiado por você. Não é um curso focado simplesmente em aprender. Landing Pages que Convertem com IA é o aprendizado colocado em prática no mundo real para gerar resultados.</p>
       </div>
     </div>
 
