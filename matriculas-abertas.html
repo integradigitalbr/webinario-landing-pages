@@ -195,6 +195,54 @@
     }
     .footer-mini a:hover{color:#FF7A00}
 
+    /* FAQ */
+    .faq-section{
+      width:100%;
+      max-width:700px;
+      margin:0 auto 30px;
+    }
+    .faq-title{
+      font-family:'Montserrat',sans-serif;
+      font-weight:700;
+      font-size:1.3rem;
+      text-align:center;
+      margin-bottom:20px;
+      color:#fff;
+    }
+    .faq-section details{
+      border-bottom:1px solid rgba(255,255,255,.08);
+      padding:16px 0;
+    }
+    .faq-section summary{
+      font-family:'Poppins',sans-serif;
+      font-weight:600;
+      font-size:.95rem;
+      color:#fff;
+      cursor:pointer;
+      list-style:none;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .faq-section summary::-webkit-details-marker{display:none}
+    .faq-section summary::after{
+      content:'+';
+      font-size:1.4rem;
+      color:#FF7A00;
+      flex-shrink:0;
+      transition:transform .2s;
+    }
+    .faq-section details[open] summary::after{
+      content:'−';
+    }
+    .faq-answer{
+      padding:10px 0 4px;
+      font-size:.9rem;
+      color:rgba(255,255,255,.7);
+      line-height:1.6;
+    }
+
     @media(max-width:600px){
       .guarantee{flex-direction:column;text-align:center;gap:10px}
       .cta-btn{padding:18px 24px}
@@ -232,6 +280,23 @@
         <h3>Garantia incondicional de 7 dias</h3>
         <p>Se dentro de 7 dias você sentir que o curso não é para você, basta solicitar o reembolso. Sem burocracia, sem perguntas. O risco é todo nosso.</p>
       </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <h2 class="faq-title">Perguntas frequentes</h2>
+      <details>
+        <summary>Preciso saber programar?</summary>
+        <div class="faq-answer"><p>Não! O método foi criado para quem não tem conhecimento técnico. A IA faz o trabalho pesado por você.</p></div>
+      </details>
+      <details>
+        <summary>Quais ferramentas serão usadas?</summary>
+        <div class="faq-answer"><p>Claude (IA), GitHub, Vercel e Supabase — todas com planos gratuitos.</p></div>
+      </details>
+      <details>
+        <summary>Vou sair do curso com uma página pronta?</summary>
+        <div class="faq-answer"><p>Sim! Você vai criar e publicar sua primeira landing page durante o curso.</p></div>
+      </details>
     </div>
 
     <!-- Footer -->
