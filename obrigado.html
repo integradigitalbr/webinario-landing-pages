@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inscrição Confirmada! | Código da IA</title>
+  <meta name="description" content="Sua inscrição no webinário Landing Pages que Convertem com IA foi confirmada!">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230D2F6B'/><text x='16' y='23' font-size='16' text-anchor='middle' fill='%23FF7A00' font-weight='bold'>IA</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P1H1WRNLLH"></script>
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P1H1WRNLLH');
+  </script>
+  <!-- Facebook Pixel -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','1851547396092670');
+  fbq('track','PageView');
+  fbq('track','Lead');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1851547396092670&ev=PageView&noscript=1"></noscript>
+  <style>
+    .thankyou {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, var(--primary) 0%, #163d7a 50%, var(--primary-light) 100%);
+      color: #fff;
+    }
+    .thankyou-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .thankyou-box {
+      max-width: 640px;
+      width: 100%;
+      animation: fadeInUp .6s ease;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .thankyou-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      display: block;
+      text-align: center;
+    }
+    .thankyou-box h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    .thankyou-box h1 span { color: var(--accent); }
+
+    /* Steps */
+    .steps { display: flex; flex-direction: column; gap: 2rem; }
+    .step {
+      background: rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+    .step p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.85);
+      margin: 0 0 1rem;
+    }
+
+    /* WhatsApp button */
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: #25D366;
+      color: #fff;
+      padding: 1rem 2rem;
+      border-radius: var(--radius);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 14px rgba(37,211,102,.4);
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,211,102,.5);
+    }
+    .whatsapp-btn svg { width: 24px; height: 24px; fill: #fff; }
+
+    /* Avatar message */
+    .avatar-message {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      border-left: 3px solid var(--accent);
+    }
+    .avatar-message img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .avatar-message blockquote {
+      margin: 0;
+      font-size: .95rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.85);
+      font-style: italic;
+    }
+    .avatar-message cite {
+      display: block;
+      margin-top: .5rem;
+      font-style: normal;
+      font-weight: 600;
+      color: var(--accent);
+      font-size: .9rem;
+    }
+
+    /* Countdown */
+    .thankyou-countdown {
+      margin-top: 2.5rem;
+      text-align: center;
+    }
+    .thankyou-countdown h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: rgba(255,255,255,.9);
+    }
+    .thankyou-countdown .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .thankyou-countdown .unit {
+      background: rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: .75rem 1rem;
+      min-width: 70px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .thankyou-countdown .number {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .thankyou-countdown .label {
+      font-size: .75rem;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      letter-spacing: .05em;
+    }
+
+    /* Footer */
+    .thankyou-footer {
+      text-align: center;
+      padding: 1.5rem 2rem;
+      background: rgba(0,0,0,.2);
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .thankyou-footer p {
+      font-size: .85rem;
+      color: rgba(255,255,255,.5);
+      margin: .25rem 0;
+    }
+    .thankyou-footer a {
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+    }
+    .thankyou-footer a:hover { color: #fff; }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-bottom: 1rem;
+    }
+    .footer-sep { color: rgba(255,255,255,.3); }
+
+    @media (max-width: 480px) {
+      .step { padding: 1.25rem; }
+      .avatar-message { flex-direction: column; align-items: center; text-align: center; }
+      .avatar-message blockquote { text-align: left; }
+      .thankyou-countdown .unit { min-width: 60px; padding: .5rem .75rem; }
+      .thankyou-countdown .number { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="thankyou">
+    <div class="thankyou-content">
+      <div class="thankyou-box">
+        <span class="thankyou-icon">&#10003;</span>
+        <h1>Faltam <span>2 passos</span> para confirmar sua inscrição</h1>
+
+        <div class="steps">
+          <!-- Passo 1: WhatsApp -->
+          <div class="step">
+            <div class="step-header">
+              <div class="step-number">1</div>
+              <div class="step-title">Clique no botão abaixo e participe do grupo de WhatsApp para receber todas as informações de acesso:</div>
+            </div>
+            <a href="https://chat.whatsapp.com/BfJpbbvOlO4CEjbFetWwvj?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener" class="whatsapp-btn">
+              <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.111.546 4.093 1.504 5.818L0 24l6.335-1.66A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.898 0-3.68-.508-5.21-1.398l-.374-.221-3.876 1.016 1.034-3.78-.243-.387A9.78 9.78 0 012.182 12 9.818 9.818 0 0112 2.182 9.818 9.818 0 0121.818 12 9.818 9.818 0 0112 21.818z"/></svg>
+              Participar do grupo de WhatsApp
+            </a>
+          </div>
+
+          <!-- Passo 2: Pesquisa por e-mail -->
+          <div class="step">
+            <div class="step-header">
+              <div class="step-number">2</div>
+              <div class="step-title">Acesse seu e-mail e responda a pesquisa que te enviamos.</div>
+            </div>
+            <div class="avatar-message">
+              <img src="assets/images/andre-santos.jpg" alt="André Santos" width="56" height="56">
+              <blockquote>
+                O nosso objetivo é fazer com que você aproveite ao máximo esse evento! Queremos ouvir de você quais são suas principais dificuldades e necessidades para garantir que esse evento vai superar suas expectativas.
+                <cite>— André Santos</cite>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="thankyou-countdown">
+          <h2>O webinário começa em:</h2>
+          <div class="countdown" data-countdown="2027-01-21T19:00:00-03:00" data-expired-message="O webinário já começou!">
+            <div class="unit"><span class="number">00</span><span class="label">Dias</span></div>
+            <div class="unit"><span class="number">00</span><span class="label">Horas</span></div>
+            <div class="unit"><span class="number">00</span><span class="label">Min</span></div>
+            <div class="unit"><span class="number">00</span><span class="label">Seg</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="thankyou-footer">
+      <div class="footer-links">
+        <a href="/termos">Termos de uso</a>
+        <span class="footer-sep">|</span>
+        <a href="/privacidade">Política de Privacidade</a>
+        <span class="footer-sep">|</span>
+        <a href="https://wa.me/5598985627422" target="_blank" rel="noopener">Contato</a>
+        <span class="footer-sep">|</span>
+        <a href="https://codigo-da-ia-five.vercel.app/" target="_blank" rel="noopener">André Santos</a>
+      </div>
+      <p>&copy; 2027 Código da IA. Todos os direitos reservados.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="track.js"></script>
+</body>
+</html>

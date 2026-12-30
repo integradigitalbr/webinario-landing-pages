@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard — Landing Pages que Convertem com IA</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f1a;
+      --card: #111827;
+      --card-border: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #FF7A00;
+      --accent-light: #FFA64D;
+      --blue: #1E6BD6;
+      --green: #22c55e;
+      --red: #ef4444;
+      --yellow: #eab308;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .dashboard-header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+    .dashboard-header h1 span { color: var(--accent); }
+    .header-actions { display: flex; gap: .5rem; align-items: center; }
+    .btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: .5rem 1rem;
+      border-radius: .5rem;
+      cursor: pointer;
+      font-size: .85rem;
+      font-family: inherit;
+      transition: border-color .2s;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-accent:hover { background: var(--accent-light); }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      font-size: .8rem;
+      padding: .4rem .8rem;
+    }
+    .btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+    /* Login */
+    .login-box {
+      max-width: 400px;
+      margin: 4rem auto;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .login-box h2 { margin-bottom: .5rem; font-size: 1.3rem; }
+    .login-box p { color: var(--text-muted); margin-bottom: 1.5rem; font-size: .9rem; }
+    .login-box input {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 1px solid var(--card-border);
+      border-radius: .5rem;
+      background: var(--bg);
+      color: var(--text);
+      font-size: .95rem;
+      font-family: inherit;
+      margin-bottom: 1rem;
+    }
+    .login-box input:focus { outline: none; border-color: var(--accent); }
+    .login-box .btn-accent { width: 100%; padding: .75rem; font-size: 1rem; }
+    .login-error { color: var(--red); font-size: .85rem; margin-top: .5rem; display: none; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 2rem;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 2rem;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: .95rem;
+      font-weight: 600;
+      padding: .75rem 0;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .2s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: .75rem;
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .card.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .card-label {
+      text-transform: uppercase;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+      margin-bottom: .5rem;
+    }
+    .card-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+    .card-value.green { color: var(--green); }
+    .card-value.blue { color: var(--blue); }
+    .card-value.purple { color: var(--purple); }
+    .card-sub {
+      font-size: .75rem;
+      color: var(--text-muted);
+      margin-top: .25rem;
+    }
+
+    /* Section */
+    .section-label {
+      text-transform: uppercase;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+      margin-bottom: .75rem;
+    }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: .5rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-size: .8rem;
+      font-family: inherit;
+      transition: all .2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .filter-btn .count {
+      font-weight: 700;
+      margin-right: .3rem;
+    }
+
+    /* Actions bar */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .actions-left {
+      font-size: .9rem;
+      color: var(--text-muted);
+    }
+    .actions-left strong { color: var(--accent); font-size: 1.1rem; }
+    .actions-right { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--card-border);
+      border-radius: .75rem;
+      margin-bottom: 2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .85rem;
+    }
+    thead { background: var(--card); }
+    th {
+      text-align: left;
+      padding: .75rem 1rem;
+      font-weight: 600;
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    td {
+      padding: .65rem 1rem;
+      border-top: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+    tr:hover td { background: rgba(255,255,255,.02); }
+    .page-link { color: var(--accent); font-weight: 600; }
+
+    /* Chart */
+    .chart-wrap {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: .75rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .chart-legend {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: .8rem;
+    }
+    .chart-legend span {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    canvas { width: 100%; height: 300px; }
+
+    /* GA link */
+    .ga-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: .75rem;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .ga-card .ga-icon { font-size: 2rem; }
+    .ga-card .ga-info { flex: 1; }
+    .ga-card .ga-title { font-weight: 700; font-size: 1rem; }
+    .ga-card .ga-id { color: var(--text-muted); font-size: .8rem; }
+    .ga-card .ga-desc { color: var(--text-muted); font-size: .85rem; margin-top: .5rem; }
+    .btn-ga {
+      background: var(--blue);
+      border: none;
+      color: #fff;
+      padding: .6rem 1.2rem;
+      border-radius: 2rem;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: .75rem;
+    }
+    .btn-ga:hover { opacity: .9; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .dashboard-header h1 { font-size: 1.2rem; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .card-value { font-size: 1.6rem; }
+      .tabs { gap: 1rem; }
+      .tab-btn { font-size: .85rem; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .dashboard-header, .tabs, .filters, .actions-right, .btn-logout, .btn, .ga-card, .chart-wrap { display: none !important; }
+      .tab-content { display: block !important; }
+      .table-wrap { border-color: #ccc; }
+      th, td { color: #000; border-color: #ccc; }
+      thead { background: #f0f0f0; }
+      .card { border-color: #ccc; }
+      .card-value { color: #333; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-header">
+  <h1>Landing Pages que Convertem com <span>IA</span> — Dashboard</h1>
+  <div class="header-actions">
+    <button class="btn" onclick="loadAll()">&#8635; Atualizar</button>
+    <button class="btn btn-logout" onclick="doLogout()">Sair</button>
+  </div>
+</div>
+
+<!-- Login -->
+<div id="loginBox" class="login-box">
+  <h2>Acesso ao Dashboard</h2>
+  <p>Digite seu e-mail autorizado para acessar.</p>
+  <input type="email" id="loginEmail" placeholder="Seu e-mail" autocomplete="email">
+  <button class="btn btn-accent" onclick="doLogin()">Entrar</button>
+  <p class="login-error" id="loginError">E-mail não autorizado.</p>
+</div>
+
+<!-- Dashboard content -->
+<div id="dashContent" class="hidden">
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('inscritos')">Inscritos</button>
+    <button class="tab-btn" onclick="switchTab('analytics')">📊 Analytics</button>
+  </div>
+
+  <!-- TAB: Inscritos -->
+  <div id="tab-inscritos" class="tab-content active">
+    <div class="section-label">Resumo geral</div>
+    <div class="cards">
+      <div class="card highlight">
+        <div class="card-label">Total Inscritos</div>
+        <div class="card-value" id="totalLeads">0</div>
+        <div class="card-sub">todos os leads</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Hoje</div>
+        <div class="card-value" id="todayLeads">0</div>
+        <div class="card-sub">inscritos hoje</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Últimos 7 dias</div>
+        <div class="card-value" id="weekLeads">0</div>
+        <div class="card-sub">última semana</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Taxa diária</div>
+        <div class="card-value" id="dailyRate">0</div>
+        <div class="card-sub">média por dia</div>
+      </div>
+    </div>
+
+    <div class="section-label">Filtros</div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">
+        <span class="count" id="fAll">0</span> Todos os inscritos
+      </button>
+      <button class="filter-btn" data-filter="today" onclick="setFilter('today')">
+        <span class="count" id="fToday">0</span> Hoje
+      </button>
+      <button class="filter-btn" data-filter="week" onclick="setFilter('week')">
+        <span class="count" id="fWeek">0</span> Últimos 7 dias
+      </button>
+    </div>
+
+    <div class="actions">
+      <div class="actions-left">
+        📊 <strong id="shownCount">0</strong> inscrito(s)
+      </div>
+      <div class="actions-right">
+        <button class="btn" onclick="copyEmails()">📋 Copiar e-mails</button>
+        <button class="btn" onclick="exportCSV()">⬇ CSV</button>
+        <button class="btn" onclick="exportExcel()">⬇ Excel</button>
+        <button class="btn" onclick="exportPDF()">⬇ PDF</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Data</th></tr>
+        </thead>
+        <tbody id="leadsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB: Analytics -->
+  <div id="tab-analytics" class="tab-content">
+
+    <div class="section-label">Visitas do site — Contador Supabase</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Visitas hoje</div>
+        <div class="card-value green" id="visitsToday">0</div>
+        <div class="card-sub">pageviews do dia</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Visitas ontem</div>
+        <div class="card-value blue" id="visitsYesterday">0</div>
+        <div class="card-sub">dia anterior</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Visitas 7 dias</div>
+        <div class="card-value purple" id="visitsWeek">0</div>
+        <div class="card-sub">última semana</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total de visitas</div>
+        <div class="card-value" id="visitsTotal">0</div>
+        <div class="card-sub">desde o início</div>
+      </div>
+    </div>
+
+    <div class="section-label">Visitantes e inscritos por dia (últimos 14 dias)</div>
+    <div class="chart-wrap">
+      <div class="chart-legend">
+        <span><span class="legend-dot" style="background:var(--blue)"></span> Visitantes</span>
+        <span><span class="legend-dot" style="background:var(--accent)"></span> Inscritos</span>
+      </div>
+      <canvas id="chartCanvas" height="300"></canvas>
+    </div>
+
+    <div class="section-label">Visitas por página</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Página</th><th>Hoje</th><th>7 dias</th><th>Total</th></tr>
+        </thead>
+        <tbody id="pageViewsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="section-label">Últimas visitas</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Página</th><th>Referrer</th><th>Dispositivo</th><th>Data/Hora</th><th>Localização</th></tr>
+        </thead>
+        <tbody id="lastVisitsBody"></tbody>
+      </table>
+    </div>
+
+    <div class="ga-card">
+      <div class="ga-icon">📊</div>
+      <div class="ga-info">
+        <div class="ga-title">Google Analytics (dados avançados)</div>
+        <div class="ga-id">Measurement ID: G-P1H1WRNLLH</div>
+        <div class="ga-desc">Para dados detalhados como origem do tráfego, tempo na página, dispositivos e taxa de rejeição, acesse o Google Analytics:</div>
+        <a class="btn-ga" href="https://analytics.google.com/analytics/web/#/a262695159p362016901/reports/intelligenthome" target="_blank" rel="noopener">Abrir Google Analytics →</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://jvmeyesgatlhryzgrsvp.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_3TmNOEuZSZXpf2l4dHehWw_wHB9uZRJ';
+const ALLOWED_EMAILS = ['slz.simone@gmail.com','andresantos@ifma.edu.br','oficial.codigodaia@gmail.com'];
+const HEADERS = { 'apikey': SUPABASE_KEY, 'Authorization': 'Bearer ' + SUPABASE_KEY };
+
+let allLeads = [];
+let allVisits = [];
+let currentFilter = 'all';
+
+// --- Auth ---
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  if (ALLOWED_EMAILS.includes(email)) {
+    localStorage.setItem('dash_email', email);
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('dashContent').classList.remove('hidden');
+    loadAll();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('dash_email');
+  location.reload();
+}
+
+document.getElementById('loginEmail').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+(function() {
+  const saved = localStorage.getItem('dash_email');
+  if (saved && ALLOWED_EMAILS.includes(saved)) {
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('dashContent').classList.remove('hidden');
+    loadAll();
+  }
+})();
+
+// --- Tabs ---
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', (tab === 'inscritos' ? i === 0 : i === 1));
+  });
+  document.getElementById('tab-inscritos').classList.toggle('active', tab === 'inscritos');
+  document.getElementById('tab-analytics').classList.toggle('active', tab === 'analytics');
+}
+
+// --- Data loading ---
+async function loadAll() {
+  await Promise.all([loadLeads(), loadVisits()]);
+}
+
+async function loadLeads() {
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/leads?select=*&order=created_at.desc', { headers: HEADERS });
+    if (!res.ok) throw new Error('Erro');
+    allLeads = await res.json();
+    updateLeadsDashboard();
+  } catch (err) { console.error('Leads:', err); }
+}
+
+async function loadVisits() {
+  try {
+    const res = await fetch(SUPABASE_URL + '/rest/v1/visitas?select=*&order=created_at.desc&limit=5000', { headers: HEADERS });
+    if (!res.ok) throw new Error('Erro');
+    allVisits = await res.json();
+    updateAnalytics();
+  } catch (err) {
+    console.error('Visitas:', err);
+    allVisits = [];
+    updateAnalytics();
+  }
+}
+
+// --- Leads dashboard ---
+function updateLeadsDashboard() {
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const weekAgo = new Date(todayStart); weekAgo.setDate(weekAgo.getDate() - 7);
+
+  const todayL = allLeads.filter(l => new Date(l.created_at) >= todayStart);
+  const weekL = allLeads.filter(l => new Date(l.created_at) >= weekAgo);
+
+  document.getElementById('totalLeads').textContent = allLeads.length;
+  document.getElementById('todayLeads').textContent = todayL.length;
+  document.getElementById('weekLeads').textContent = weekL.length;
+
+  if (allLeads.length > 0) {
+    const first = new Date(allLeads[allLeads.length - 1].created_at);
+    const days = Math.max(1, Math.ceil((now - first) / 86400000));
+    document.getElementById('dailyRate').textContent = (allLeads.length / days).toFixed(1);
+  }
+
+  document.getElementById('fAll').textContent = allLeads.length;
+  document.getElementById('fToday').textContent = todayL.length;
+  document.getElementById('fWeek').textContent = weekL.length;
+  renderTable();
+}
+
+function setFilter(f) {
+  currentFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+  renderTable();
+}
+
+function getFiltered() {
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const weekAgo = new Date(todayStart); weekAgo.setDate(weekAgo.getDate() - 7);
+  if (currentFilter === 'today') return allLeads.filter(l => new Date(l.created_at) >= todayStart);
+  if (currentFilter === 'week') return allLeads.filter(l => new Date(l.created_at) >= weekAgo);
+  return allLeads;
+}
+
+function renderTable() {
+  const filtered = getFiltered();
+  document.getElementById('shownCount').textContent = filtered.length;
+  document.getElementById('leadsBody').innerHTML = filtered.map((l, i) => {
+    const d = new Date(l.created_at);
+    const date = d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
+    return `<tr><td>${i+1}</td><td>${esc(l.nome||'')}</td><td>${esc(l.email||'')}</td><td>${esc(l.whatsapp||'')}</td><td>${date}</td></tr>`;
+  }).join('');
+}
+
+// --- Analytics ---
+function updateAnalytics() {
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const yesterdayStart = new Date(todayStart); yesterdayStart.setDate(yesterdayStart.getDate() - 1);
+  const weekAgo = new Date(todayStart); weekAgo.setDate(weekAgo.getDate() - 7);
+
+  const todayV = allVisits.filter(v => new Date(v.created_at) >= todayStart);
+  const yesterdayV = allVisits.filter(v => { const d = new Date(v.created_at); return d >= yesterdayStart && d < todayStart; });
+  const weekV = allVisits.filter(v => new Date(v.created_at) >= weekAgo);
+
+  document.getElementById('visitsToday').textContent = todayV.length;
+  document.getElementById('visitsYesterday').textContent = yesterdayV.length;
+  document.getElementById('visitsWeek').textContent = weekV.length;
+  document.getElementById('visitsTotal').textContent = allVisits.length;
+
+  renderChart();
+  renderPageViews();
+  renderLastVisits();
+}
+
+function renderChart() {
+  const canvas = document.getElementById('chartCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr;
+  canvas.height = 300 * dpr;
+  ctx.scale(dpr, dpr);
+  const W = rect.width, H = 300;
+  ctx.clearRect(0, 0, W, H);
+
+  const days = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    days.push(new Date(d.getFullYear(), d.getMonth(), d.getDate()));
+  }
+
+  const visitsByDay = days.map(day => {
+    const next = new Date(day); next.setDate(next.getDate() + 1);
+    return allVisits.filter(v => { const d = new Date(v.created_at); return d >= day && d < next; }).length;
+  });
+  const leadsByDay = days.map(day => {
+    const next = new Date(day); next.setDate(next.getDate() + 1);
+    return allLeads.filter(l => { const d = new Date(l.created_at); return d >= day && d < next; }).length;
+  });
+
+  const maxVal = Math.max(1, ...visitsByDay, ...leadsByDay);
+  const padL = 50, padR = 20, padT = 20, padB = 40;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+
+  // Grid lines
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 1;
+  const steps = 5;
+  for (let i = 0; i <= steps; i++) {
+    const y = padT + (chartH / steps) * i;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    const val = Math.round(maxVal - (maxVal / steps) * i);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '11px Inter, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(val, padL - 8, y + 4);
+  }
+
+  // X labels
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#94a3b8';
+  days.forEach((day, i) => {
+    const x = padL + (chartW / (days.length - 1)) * i;
+    ctx.fillText((day.getMonth()+1) + '/' + String(day.getDate()).padStart(2,'0'), x, H - 10);
+  });
+
+  function drawLine(data, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    data.forEach((val, i) => {
+      const x = padL + (chartW / (days.length - 1)) * i;
+      const y = padT + chartH - (val / maxVal) * chartH;
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+
+    // Dots and labels
+    data.forEach((val, i) => {
+      const x = padL + (chartW / (days.length - 1)) * i;
+      const y = padT + chartH - (val / maxVal) * chartH;
+      ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = color; ctx.fill();
+      ctx.strokeStyle = '#0a0f1a'; ctx.lineWidth = 2; ctx.stroke();
+      if (val > 0) {
+        ctx.fillStyle = color;
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(val, x, y - 10);
+      }
+    });
+  }
+
+  drawLine(visitsByDay, '#1E6BD6');
+  drawLine(leadsByDay, '#FF7A00');
+}
+
+function renderPageViews() {
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const weekAgo = new Date(todayStart); weekAgo.setDate(weekAgo.getDate() - 7);
+
+  const pages = {};
+  allVisits.forEach(v => {
+    const p = v.pagina || 'index';
+    if (!pages[p]) pages[p] = { today: 0, week: 0, total: 0 };
+    pages[p].total++;
+    const d = new Date(v.created_at);
+    if (d >= todayStart) pages[p].today++;
+    if (d >= weekAgo) pages[p].week++;
+  });
+
+  const sorted = Object.entries(pages).sort((a, b) => b[1].total - a[1].total);
+  document.getElementById('pageViewsBody').innerHTML = sorted.map(([page, s]) =>
+    `<tr><td class="page-link">${esc(page)}</td><td>${s.today}</td><td>${s.week}</td><td>${s.total}</td></tr>`
+  ).join('') || '<tr><td colspan="4" style="color:var(--text-muted);text-align:center;padding:2rem">Nenhuma visita registrada</td></tr>';
+}
+
+function renderLastVisits() {
+  const last = allVisits.slice(0, 20);
+  document.getElementById('lastVisitsBody').innerHTML = last.map((v, i) => {
+    const d = new Date(v.created_at);
+    const date = d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
+    return `<tr><td>${i+1}</td><td class="page-link">${esc(v.pagina||'index')}</td><td>${esc(v.referrer||'(direto)')}</td><td>${esc(v.dispositivo||'desktop')}</td><td>${date}</td><td>${esc(v.localizacao||'')}</td></tr>`;
+  }).join('') || '<tr><td colspan="6" style="color:var(--text-muted);text-align:center;padding:2rem">Nenhuma visita registrada</td></tr>';
+}
+
+// --- Exports ---
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+
+function copyEmails() {
+  const emails = getFiltered().map(l => l.email).filter(Boolean).join('\n');
+  navigator.clipboard.writeText(emails).then(() => alert('E-mails copiados!'));
+}
+
+function formatDate(l) {
+  const d = new Date(l.created_at);
+  return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', {hour:'2-digit',minute:'2-digit'});
+}
+
+function exportCSV() {
+  const filtered = getFiltered();
+  const header = 'Nome,Email,WhatsApp,Data';
+  const rows = filtered.map(l =>
+    `"${(l.nome||'').replace(/"/g,'""')}","${l.email||''}","${l.whatsapp||''}","${formatDate(l)}"`
+  );
+  downloadFile([header, ...rows].join('\n'), 'leads-webinario-' + isoDate() + '.csv', 'text/csv;charset=utf-8');
+}
+
+function exportExcel() {
+  const filtered = getFiltered();
+  let html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>';
+  html += '<table><thead><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Data</th></tr></thead><tbody>';
+  filtered.forEach(l => {
+    html += `<tr><td>${esc(l.nome||'')}</td><td>${esc(l.email||'')}</td><td>${esc(l.whatsapp||'')}</td><td>${formatDate(l)}</td></tr>`;
+  });
+  html += '</tbody></table></body></html>';
+  downloadFile(html, 'leads-webinario-' + isoDate() + '.xls', 'application/vnd.ms-excel');
+}
+
+function exportPDF() {
+  const filtered = getFiltered();
+  const w = window.open('', '_blank');
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Leads - Webinário</title>
+    <style>body{font-family:Arial,sans-serif;padding:2rem;color:#333}h1{font-size:1.3rem;margin-bottom:.5rem}
+    .meta{color:#666;font-size:.85rem;margin-bottom:1.5rem}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th,td{border:1px solid #ddd;padding:.5rem .75rem;text-align:left}
+    th{background:#f5f5f5;font-weight:600;text-transform:uppercase;font-size:.7rem;letter-spacing:.05em}
+    tr:nth-child(even){background:#fafafa}
+    @media print{body{padding:0}}</style></head><body>
+    <h1>Landing Pages que Convertem com IA — Leads</h1>
+    <p class="meta">${filtered.length} inscritos • Gerado em ${new Date().toLocaleDateString('pt-BR')} ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</p>
+    <table><thead><tr><th>#</th><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Data</th></tr></thead><tbody>`);
+  filtered.forEach((l, i) => {
+    w.document.write(`<tr><td>${i+1}</td><td>${esc(l.nome||'')}</td><td>${esc(l.email||'')}</td><td>${esc(l.whatsapp||'')}</td><td>${formatDate(l)}</td></tr>`);
+  });
+  w.document.write('</tbody></table><script>setTimeout(()=>{window.print();},500)<\/script></body></html>');
+  w.document.close();
+}
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob(['\uFEFF' + content], { type: type });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function isoDate() { return new Date().toISOString().slice(0, 10); }
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('tab-analytics').classList.contains('active')) renderChart();
+});
+</script>
+</body>
+</html>

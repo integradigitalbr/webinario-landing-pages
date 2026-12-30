@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado
+Disallow: /dashboard
+
+Sitemap: https://webinario-landing-pages.vercel.app/sitemap.xml
