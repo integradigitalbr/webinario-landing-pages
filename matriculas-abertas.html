@@ -278,11 +278,78 @@
       margin-bottom:12px;
     }
 
+    /* Checkout Modal */
+    .modal-overlay{
+      display:none;
+      position:fixed;
+      top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,.7);
+      backdrop-filter:blur(4px);
+      z-index:9999;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .modal-overlay.active{display:flex}
+    .modal-box{
+      background:#111827;
+      border:1px solid rgba(255,122,0,.3);
+      border-radius:16px;
+      padding:36px 30px;
+      max-width:440px;
+      width:100%;
+      position:relative;
+      box-shadow:0 20px 60px rgba(0,0,0,.5);
+    }
+    .modal-close{
+      position:absolute;top:12px;right:16px;
+      background:none;border:none;color:rgba(255,255,255,.5);
+      font-size:1.5rem;cursor:pointer;
+    }
+    .modal-close:hover{color:#fff}
+    .modal-box h3{
+      font-family:'Montserrat',sans-serif;
+      font-weight:700;font-size:1.2rem;
+      text-align:center;margin-bottom:6px;color:#fff;
+    }
+    .modal-box .modal-sub{
+      text-align:center;font-size:.85rem;
+      color:rgba(255,255,255,.5);margin-bottom:20px;
+    }
+    .modal-box input{
+      width:100%;padding:14px 16px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:10px;color:#fff;
+      font-family:'Inter',sans-serif;font-size:.95rem;
+      margin-bottom:12px;outline:none;
+      transition:border-color .2s;
+    }
+    .modal-box input:focus{border-color:#FF7A00}
+    .modal-box input::placeholder{color:rgba(255,255,255,.35)}
+    .modal-submit{
+      width:100%;padding:16px;
+      background:linear-gradient(135deg,#FF7A00,#ff9b40);
+      color:#fff;border:none;border-radius:10px;
+      font-family:'Poppins',sans-serif;
+      font-weight:700;font-size:1rem;
+      text-transform:uppercase;cursor:pointer;
+      transition:transform .2s,box-shadow .2s;
+      box-shadow:0 4px 20px rgba(255,122,0,.35);
+    }
+    .modal-submit:hover{transform:translateY(-1px);box-shadow:0 6px 25px rgba(255,122,0,.5)}
+    .modal-submit:disabled{opacity:.6;cursor:wait}
+    .modal-lock{
+      text-align:center;font-size:.75rem;
+      color:rgba(255,255,255,.35);margin-top:12px;
+    }
+
     @media(max-width:600px){
       .guarantee{flex-direction:column;text-align:center;gap:10px}
       .cta-btn{padding:18px 24px}
       .author-section{flex-direction:column;text-align:center;padding:30px 20px;gap:20px}
       .author-photo{width:140px;height:140px}
+      .modal-box{padding:28px 20px}
     }
   </style>
 </head>
@@ -307,7 +374,7 @@
 
     <!-- CTA -->
     <div class="cta-section">
-      <a href="https://pay.hotmart.com/M109300773X" class="cta-btn" id="ctaBtn" target="_blank" rel="noopener">QUERO GARANTIR MINHA VAGA AGORA!</a>
+      <a href="#" class="cta-btn" id="ctaBtn">QUERO GARANTIR MINHA VAGA AGORA!</a>
     </div>
 
     <!-- Guarantee -->
@@ -358,7 +425,77 @@
 
   </div>
 
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3>Falta pouco para garantir sua vaga!</h3>
+      <p class="modal-sub">Preencha seus dados para ir ao checkout seguro</p>
+      <form id="checkoutForm">
+        <input type="text" id="cNome" placeholder="Seu nome" required>
+        <input type="email" id="cEmail" placeholder="Seu melhor e-mail" required>
+        <input type="tel" id="cWhatsapp" placeholder="WhatsApp (ex: 98 99999-9999)" required>
+        <button type="submit" class="modal-submit" id="cSubmit">IR PARA O CHECKOUT SEGURO</button>
+      </form>
+      <p class="modal-lock">🔒 Seus dados estão protegidos e não serão compartilhados.</p>
+    </div>
+  </div>
+
   <!-- Tracking -->
   <script src="track.js"></script>
+  <script>
+  (function(){
+    var SUPABASE_URL='https://jvmeyesgatlhryzgrsvp.supabase.co';
+    var SUPABASE_KEY='sb_publishable_3TmNOEuZSZXpf2l4dHehWw_wHB9uZRJ';
+    var HOTMART_URL='https://pay.hotmart.com/M109300773X';
+    var modal=document.getElementById('checkoutModal');
+    var form=document.getElementById('checkoutForm');
+    var btn=document.getElementById('cSubmit');
+
+    document.getElementById('ctaBtn').addEventListener('click',function(e){
+      e.preventDefault();
+      modal.classList.add('active');
+    });
+    document.getElementById('modalClose').addEventListener('click',function(){
+      modal.classList.remove('active');
+    });
+    modal.addEventListener('click',function(e){
+      if(e.target===modal) modal.classList.remove('active');
+    });
+
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      btn.disabled=true;
+      btn.textContent='ENVIANDO...';
+      var nome=document.getElementById('cNome').value.trim();
+      var email=document.getElementById('cEmail').value.trim();
+      var whatsapp=document.getElementById('cWhatsapp').value.trim();
+
+      fetch(SUPABASE_URL+'/rest/v1/leads',{
+        method:'POST',
+        headers:{
+          'apikey':SUPABASE_KEY,
+          'Authorization':'Bearer '+SUPABASE_KEY,
+          'Content-Type':'application/json',
+          'Prefer':'return=minimal'
+        },
+        body:JSON.stringify({nome:nome,email:email,whatsapp:whatsapp})
+      }).then(function(r){
+        if(typeof fbq==='function') fbq('track','InitiateCheckout');
+        if(typeof gtag==='function') gtag('event','begin_checkout',{currency:'BRL'});
+        var url=HOTMART_URL+'?email='+encodeURIComponent(email)+'&name='+encodeURIComponent(nome)+'&phonenumber='+encodeURIComponent(whatsapp);
+        window.open(url,'_blank');
+        modal.classList.remove('active');
+        btn.disabled=false;
+        btn.textContent='IR PARA O CHECKOUT SEGURO';
+      }).catch(function(){
+        window.open(HOTMART_URL,'_blank');
+        modal.classList.remove('active');
+        btn.disabled=false;
+        btn.textContent='IR PARA O CHECKOUT SEGURO';
+      });
+    });
+  })();
+  </script>
 </body>
 </html>
